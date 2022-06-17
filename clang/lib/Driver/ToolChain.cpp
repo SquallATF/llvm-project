@@ -1633,7 +1633,7 @@ ToolChain::UnwindLibType ToolChain::GetUnwindLibType(
       unwindLibType = ToolChain::UNW_None;
     else if (RtLibType == ToolChain::RLT_CompilerRT) {
       if (getTriple().isAndroid() || getTriple().isOSAIX() ||
-          getTriple().isOSSerenity())
+          getTriple().isOSSerenity() || getTriple().isWindowsGNUEnvironment())
         unwindLibType = ToolChain::UNW_CompilerRT;
       else
         unwindLibType = ToolChain::UNW_None;
